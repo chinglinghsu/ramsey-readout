@@ -29,3 +29,12 @@ Section 6 and Figure 2 give analytic asymptotic rates. In window.py the finite T
 ## Citation and reuse
 
 Cite Ching-Ling Hsu, *Decoding, Fisher information and memory at the entropy threshold of noisy Ramsey readout*, computational supplement, with the full Git commit identifier used. Public access is provided for inspection. No separate reuse license is granted.
+
+## Readout sensitivity and finite-size controls
+
+The runner defaults to python3. Set PYTHON to an interpreter path to override it. The following additional CSVs are generated and verified alongside the original six.
+
+* readout.csv gives the six-CNOT paired FI divided by the local bound and the crossing in flip probability m for each visibility at gate replacement probability 0.001. The optimizer samples 161 equally spaced populations on the physical interval, refines local maxima and solves for a crossing on [0.01, 0.15]. It does not prove global optimality.
+* safe.csv gives the probability of a safe true count bin at criticality for m = 0.10 using binomial CDFs and the specified logarithmic width schedule. This is not a simulation error.
+* paired.csv uses the same twenty ideal n = 16 mixers as the critical study at m = 0.10, evaluated at p = 0.04. Its R11 is the paired phase fraction at unit visibility.
+* scan.csv gives the best nonidentity word found at each sampled m for visibility 0.998 and gate replacement probability 0.001. Breadth-first search visits 20,160 binary invertible linear maps, retaining the first shortest word per map in lexicographic control-target order. The identity achieves ratio 1. Words in the CSV use one-based control-target pairs. Each word is scored on 501 equally spaced p values including both endpoints. Near ties within 1e-12 are immaterial. Selected scores are cross-checked against gate.py. Other decompositions and continuous optima may differ. No claim of impossibility follows from a grid search.
